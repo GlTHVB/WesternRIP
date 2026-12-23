@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0a09" />
+  <meta name="theme-color" content="#221d19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>R.I.P — Western Bar Menu</title>
@@ -36,26 +36,26 @@
     }
 
     :root {
-      /* Black + Deep Walnut Wood + Cobalt Blue Minimalistic Simplism */
-      --bg-outer: #070707;
-      --bg-canvas: #0d0b0a;
-      --bg-wood: #15110e;
-      --bg-wood-hover: #1d1713;
-      --line: rgba(242, 236, 228, 0.1);
-      --line-strong: rgba(242, 236, 228, 0.22);
+      /* Warm Dark Walnut Wood + Brighter Lounge Cobalt Blue */
+      --bg-outer: #171412;
+      --bg-canvas: #221d19;
+      --bg-wood: #2e2722;
+      --bg-wood-hover: #3a322b;
+      --line: rgba(252, 248, 242, 0.13);
+      --line-strong: rgba(252, 248, 242, 0.26);
 
-      --ink-1: #f5f2ed;
-      --ink-2: rgba(245, 242, 237, 0.66);
-      --ink-3: rgba(245, 242, 237, 0.42);
+      --ink-1: #fcf9f5;
+      --ink-2: rgba(252, 249, 245, 0.80);
+      --ink-3: rgba(252, 249, 245, 0.56);
 
       /* R.I.P Signature Cobalt Blue */
-      --blue: #4da3ff;
-      --blue-dim: rgba(77, 163, 255, 0.14);
-      --blue-line: rgba(77, 163, 255, 0.48);
+      --blue: #74b9ff;
+      --blue-dim: rgba(116, 185, 255, 0.18);
+      --blue-line: rgba(116, 185, 255, 0.58);
 
       /* Season subtle ink */
-      --season-ink: #4da3ff;
-      --season-dim: rgba(77, 163, 255, 0.14);
+      --season-ink: #74b9ff;
+      --season-dim: rgba(116, 185, 255, 0.18);
 
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --font-display: 'GmarketSans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
@@ -102,14 +102,14 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(40, 88, 145, 0.18), transparent 60%), #070707;
+      background: radial-gradient(circle at 50% 0%, rgba(72, 138, 212, 0.26), transparent 62%), #171412;
     }
     .ambient-backdrop img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transform: scale(1.1);
-      filter: blur(46px) brightness(0.24) saturate(1.1);
+      filter: blur(42px) brightness(0.46) saturate(1.12);
       opacity: 0;
       transition: opacity 320ms var(--ease-out);
     }
@@ -166,7 +166,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(13, 11, 10, 0.86);
+      background: rgba(34, 29, 25, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
@@ -198,7 +198,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(13, 11, 10, 0.42) 0%, rgba(13, 11, 10, 0.34) 50%, rgba(13, 11, 10, 0.84) 100%);
+        linear-gradient(180deg, rgba(24, 20, 17, 0.28) 0%, rgba(24, 20, 17, 0.22) 52%, rgba(34, 29, 25, 0.86) 100%);
     }
     /* NORDIC signature framed thin capsule (like PM | 3:23 21 WED) */
     .nordic-frame-pill {
@@ -224,59 +224,105 @@
       background: rgba(13, 11, 10, 0.45);
     }
 
-    /* Minimal Underline Tab Bar (오늘의 한잔 / 세부 메뉴) */
+    /* iOS Floating Segmented Pill Switcher (오늘의 한잔 / 세부 메뉴) */
     .tab-bar {
       position: sticky;
       top: 52px;
       z-index: 35;
+      display: flex;
+      justify-content: center;
+      padding: 10px 16px;
+      background: rgba(34, 29, 25, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .seg-pill {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: rgba(13, 11, 10, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+      width: 100%;
+      max-width: 340px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 250, 242, 0.08);
+      border: 1px solid rgba(255, 250, 242, 0.14);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
     }
     .tab-indicator {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 50%;
-      height: 2px;
-      background: var(--blue);
+      top: 4px;
+      left: 4px;
+      bottom: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9999px;
+      background: linear-gradient(155deg, rgba(72, 128, 196, 0.62) 0%, rgba(44, 78, 124, 0.72) 100%);
+      border: 1px solid rgba(145, 200, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.24);
       will-change: transform;
+      pointer-events: none;
     }
 
-    /* NORDIC Architectural 3x3 Hairline Grid (No heavy card boxes) */
-    .hairline-grid {
+    /* iPhone Home Screen Style 3x3 Squircle App Icon Grid */
+    .app-icon-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      background: var(--line);
-      gap: 1px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      gap: 18px 12px;
+      padding: 8px 16px 18px;
     }
-    .grid-cell {
-      background: var(--bg-canvas);
-      padding: clamp(14px, 3.6vw, 20px) clamp(8px, 2vw, 12px);
-      min-height: clamp(92px, 23vw, 112px);
+    .app-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      background: transparent;
+      border: 0;
+      padding: 2px 2px 4px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-squircle {
+      width: clamp(64px, 18.5vw, 76px);
+      height: clamp(64px, 18.5vw, 76px);
+      border-radius: 22.5%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 8px;
-      transition: background-color 140ms ease, transform 110ms var(--ease-out);
+      padding: 8px;
+      background: linear-gradient(155deg, rgba(68, 56, 47, 0.94) 0%, rgba(42, 35, 30, 0.96) 100%);
+      border: 1px solid rgba(252, 248, 242, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 18px rgba(0, 0, 0, 0.36);
+      transition: transform 150ms var(--ease-out), border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
     }
-    .grid-cell:active {
-      background: var(--bg-wood-hover);
-      transform: scale(0.97);
+    .app-icon-item:active .app-squircle {
+      transform: scale(0.90);
+      filter: brightness(1.08);
     }
     @media (hover: hover) and (pointer: fine) {
-      .grid-cell:hover { background: var(--bg-wood); }
+      .app-icon-item:hover .app-squircle {
+        transform: translateY(-2px);
+        border-color: rgba(245, 242, 237, 0.22);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 22px rgba(0, 0, 0, 0.44);
+      }
     }
-    .grid-cell.is-selected {
-      background: var(--bg-wood);
-      box-shadow: inset 0 -2px 0 var(--blue);
+    .app-icon-item.is-selected .app-squircle {
+      background: linear-gradient(155deg, rgba(44, 80, 124, 0.92) 0%, rgba(26, 42, 66, 0.96) 100%);
+      border-color: var(--blue-line);
+      box-shadow: inset 0 1px 0 rgba(130, 185, 250, 0.26), 0 10px 22px rgba(0, 0, 0, 0.46);
+    }
+
+    /* Rounded Grouped Card for R.I.P PICK */
+    .ios-group-card {
+      margin: 0 16px 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(46, 39, 34, 0.72);
+    }
+    .ios-group-card .drink-row:last-child {
+      border-bottom: none;
     }
 
     /* Adaptive Layout for Unfolded Foldables (Galaxy Fold / iPhone Duo >= 740px) */
@@ -288,14 +334,17 @@
     }
     .ios-pane {
       width: 100%;
-      will-change: transform;
+      will-change: transform, opacity;
     }
     .ios-pane-pushed {
       position: absolute;
       top: 0; left: 0; right: 0;
       min-height: 100%;
       background: var(--bg-canvas);
-      transform: translate3d(100%, 0, 0);
+      transform: translate3d(0, 0, 0) scale(0.2);
+      transform-origin: center center;
+      opacity: 0;
+      overflow: hidden;
       pointer-events: none;
       z-index: 20;
     }
@@ -306,6 +355,7 @@
     .ios-pane-root.is-behind {
       position: absolute;
       top: 0; left: 0; right: 0;
+      transform-origin: center top;
       pointer-events: none;
     }
     .ios-dim-scrim {
@@ -327,12 +377,16 @@
       .ios-pane-root {
         position: static !important;
         transform: none !important;
+        opacity: 1 !important;
         pointer-events: auto !important;
         border-right: 1px solid var(--line);
       }
       .ios-pane-pushed {
         position: static !important;
         transform: none !important;
+        opacity: 1 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
         pointer-events: auto !important;
       }
       .ios-dim-scrim, #ios-back-btn { display: none !important; }
@@ -367,7 +421,7 @@
       transform: translateX(-50%);
       width: 100%;
       z-index: 45;
-      background: rgba(13, 11, 10, 0.92);
+      background: rgba(34, 29, 25, 0.90);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--line);
@@ -490,7 +544,7 @@
   <canvas id="snow-canvas"></canvas>
 
   <!-- Quiet Toast -->
-  <div id="toast" class="toast-pill px-4 py-2 bg-[#1a1613] border border-[var(--line-strong)] rounded-md text-xs font-medium text-[var(--ink-1)] whitespace-nowrap">
+  <div id="toast" class="toast-pill px-4 py-2 bg-[#2e2722] border border-[var(--line-strong)] rounded-md text-xs font-medium text-[var(--ink-1)] whitespace-nowrap">
     <span id="toast-msg"></span>
   </div>
 
@@ -509,7 +563,7 @@
             <i data-lucide="globe" class="w-3.5 h-3.5"></i>
             <span id="lang-current-code">KO</span>
           </button>
-          <div id="lang-menu" class="hidden absolute right-0 mt-2 w-28 bg-[#16120f] border border-[var(--line-strong)] rounded-md py-1 z-50">
+          <div id="lang-menu" class="hidden absolute right-0 mt-2 w-28 bg-[#2b241f] border border-[var(--line-strong)] rounded-md py-1 z-50">
             <button data-lang="ko" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">한국어</button>
             <button data-lang="en" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">English</button>
             <button data-lang="es" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">Español</button>
@@ -542,15 +596,17 @@
       </div>
     </section>
 
-    <!-- Minimal 2-Tab Navigation: 오늘의 한잔 / 세부 메뉴 -->
-    <nav class="tab-bar">
-      <div id="tab-indicator" class="tab-indicator"></div>
-      <button id="tab-beginner" class="pressable py-3.5 text-[13px] font-display font-medium tracking-[0.04em] text-[var(--ink-1)]">
-        <span id="tab-beginner-label">오늘의 한잔</span>
-      </button>
-      <button id="tab-regular" class="pressable py-3.5 text-[13px] font-display font-medium tracking-[0.04em] text-[var(--ink-3)]">
-        <span id="tab-regular-label">세부 메뉴</span>
-      </button>
+    <!-- iOS Floating Segmented Pill: 오늘의 한잔 / 세부 메뉴 -->
+    <nav class="tab-bar" aria-label="Menu Mode">
+      <div class="seg-pill">
+        <div id="tab-indicator" class="tab-indicator"></div>
+        <button id="tab-beginner" class="pressable relative z-10 py-2 px-3 rounded-full text-[13px] font-display font-medium tracking-[0.03em] text-[var(--ink-1)]">
+          <span id="tab-beginner-label">오늘의 한잔</span>
+        </button>
+        <button id="tab-regular" class="pressable relative z-10 py-2 px-3 rounded-full text-[13px] font-display font-medium tracking-[0.03em] text-[var(--ink-3)]">
+          <span id="tab-regular-label">세부 메뉴</span>
+        </button>
+      </div>
     </nav>
 
     <!-- Main View -->
@@ -571,8 +627,8 @@
               </button>
             </div>
 
-            <!-- 3x3 Architectural Hairline Grid -->
-            <div id="matrix-grid" class="hairline-grid"></div>
+            <!-- 3x3 iPhone App-Icon Grid -->
+            <div id="matrix-grid" class="app-icon-grid"></div>
 
             <!-- Beer Quick Link (Only in Bartending Pro Mode) -->
             <div id="pro-beer-shortcut" class="hidden border-b border-[var(--line)]">
@@ -589,7 +645,7 @@
             <div class="px-4 pt-5 pb-2">
               <span id="curation-section-title" class="text-[11px] font-display tracking-[0.14em] text-[var(--ink-3)] uppercase">— R.I.P PICK</span>
             </div>
-            <div id="curation-list" class="border-t border-[var(--line)]"></div>
+            <div id="curation-list" class="ios-group-card"></div>
           </div>
 
           <!-- LEVEL 2: Pushed Drink List (iPhone Slide-In / Fold Right Pane) -->
@@ -1311,29 +1367,58 @@
     const dimScrim = document.getElementById("ios-dim-scrim");
     const navViewport = document.getElementById("ios-nav-viewport");
 
+    let launchOrigin = { dx: 0, dy: 0, s: 0.2 };
+
     const navSpring = createSpring(0, {
-      stiffness: 390, damping: 39,
+      stiffness: 350, damping: 33,
       onUpdate: (p) => {
         if (isSplitLayout()) return;
-        const clamped = Math.max(0, Math.min(100, p));
-        pushedPane.style.transform = `translate3d(${100 - clamped}%, 0, 0)`;
-        rootPane.style.transform = `translate3d(${-clamped * 0.28}%, 0, 0)`;
-        dimScrim.style.opacity = ((clamped / 100) * 0.42).toFixed(3);
+        const t = Math.max(0, Math.min(1, p / 100));
+        const inv = 1 - t;
+        const scale = launchOrigin.s + (1 - launchOrigin.s) * t;
+        const tx = launchOrigin.dx * inv;
+        const ty = launchOrigin.dy * inv;
+        const radius = inv * 44;
+        const op = Math.min(1, t * 2.8);
+        pushedPane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        pushedPane.style.borderRadius = `${radius.toFixed(1)}px`;
+        pushedPane.style.opacity = op.toFixed(3);
+        const rootScale = 1 - t * 0.055;
+        rootPane.style.transform = `scale(${rootScale.toFixed(4)})`;
+        dimScrim.style.opacity = (t * 0.46).toFixed(3);
       },
       onRest: () => {
         if (isSplitLayout()) return;
-        if (!state.pushed) {
+        if (state.pushed) {
+          pushedPane.style.transform = "translate3d(0, 0, 0) scale(1)";
+          pushedPane.style.borderRadius = "0px";
+          pushedPane.style.opacity = "1";
+        } else {
           pushedPane.classList.remove("is-active");
           rootPane.classList.remove("is-behind");
-          pushedPane.style.transform = "translate3d(100%, 0, 0)";
-          rootPane.style.transform = "translate3d(0, 0, 0)";
+          pushedPane.style.transform = "translate3d(0, 0, 0) scale(0.2)";
+          pushedPane.style.opacity = "0";
+          rootPane.style.transform = "scale(1)";
           dimScrim.style.opacity = "0";
         }
       }
     });
 
     let splitSwapTimer = null;
-    function pushBeginnerList() {
+    function pushBeginnerList(originEl) {
+      if (!isSplitLayout() && originEl) {
+        const iconRect = originEl.getBoundingClientRect();
+        const vpRect = navViewport.getBoundingClientRect();
+        const cx = vpRect.width / 2;
+        const cy = Math.min(vpRect.height || window.innerHeight * 0.65, window.innerHeight * 0.65) / 2;
+        const ox = (iconRect.left + iconRect.width / 2) - vpRect.left;
+        const oy = (iconRect.top + iconRect.height / 2) - vpRect.top;
+        launchOrigin = {
+          dx: ox - cx,
+          dy: oy - cy,
+          s: Math.max(0.16, Math.min(0.45, iconRect.width / Math.max(vpRect.width, 320)))
+        };
+      }
       renderMatrix();
       if (isSplitLayout()) {
         const listEl = document.getElementById("beginner-cards");
@@ -1349,14 +1434,15 @@
       state.pushed = true;
       pushedPane.classList.add("is-active");
       rootPane.classList.add("is-behind");
-      navSpring.setTarget(100, 0, { stiffness: 390, damping: 39 });
+      navSpring.jump(0);
+      navSpring.setTarget(100, 0, { stiffness: 350, damping: 33 });
     }
 
     function popBeginnerList(vel = 0) {
       state.pushed = false;
       state.selectedAbv = "all";
       if (isSplitLayout()) return;
-      navSpring.setTarget(0, vel, { stiffness: 410, damping: 40 });
+      navSpring.setTarget(0, vel, { stiffness: 380, damping: 35 });
     }
 
     // Left-edge swipe-back on mobile
@@ -1593,11 +1679,13 @@
         grid.innerHTML = BEGINNER_TILES.map((tile) => {
           const sel = isSplitLayout() && state.selectedTile === tile.id && !state.selectedCuration;
           return `
-            <button data-tile="${tile.id}" class="grid-cell pressable ${sel ? "is-selected" : ""}">
-              <i data-lucide="${tile.icon}" class="w-5 h-5 ${sel ? "text-[var(--blue)]" : "text-[var(--ink-2)]"}"></i>
-              <div>
-                <div class="font-display text-[12.5px] font-medium text-[var(--ink-1)] leading-snug">${tile.label[state.lang]}</div>
-                <div class="text-[10.5px] text-[var(--ink-3)] mt-0.5 leading-tight">${tile.sub[state.lang]}</div>
+            <button data-tile="${tile.id}" class="app-icon-item ${sel ? "is-selected" : ""}">
+              <span class="app-squircle">
+                <i data-lucide="${tile.icon}" class="w-6 h-6 ${sel ? "text-[var(--blue)]" : "text-[var(--ink-1)]"}" stroke-width="1.65"></i>
+              </span>
+              <div class="mt-2 px-0.5">
+                <div class="font-display text-[12px] font-medium text-[var(--ink-1)] leading-tight">${tile.label[state.lang]}</div>
+                <div class="text-[10px] text-[var(--ink-3)] mt-0.5 leading-tight">${tile.sub[state.lang]}</div>
               </div>
             </button>
           `;
@@ -1606,9 +1694,13 @@
         grid.innerHTML = PRO_TILES.map((tile) => {
           const sel = isSplitLayout() && state.selectedProTitle === tile.title;
           return `
-            <button data-tile="${tile.id}" data-pro-title="${tile.title}" class="grid-cell pressable ${sel ? "is-selected" : ""}">
-              <div class="font-display text-[11px] font-bold tracking-[0.12em] text-[var(--blue)]">${tile.title}</div>
-              <div class="text-[10px] text-[var(--ink-3)] leading-snug">${tile.examples}</div>
+            <button data-tile="${tile.id}" data-pro-title="${tile.title}" class="app-icon-item ${sel ? "is-selected" : ""}">
+              <span class="app-squircle">
+                <span class="font-display text-[10px] font-bold tracking-[0.08em] text-[var(--blue)] leading-tight break-words">${tile.title}</span>
+              </span>
+              <div class="mt-2 px-0.5">
+                <div class="text-[10px] text-[var(--ink-3)] leading-snug line-clamp-2">${tile.examples}</div>
+              </div>
             </button>
           `;
         }).join("");
@@ -1617,12 +1709,13 @@
       lucide.createIcons();
       grid.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const originEl = btn.querySelector(".app-squircle") || btn;
           state.selectedTile = btn.dataset.tile;
           state.selectedProTitle = btn.dataset.proTitle || null;
           state.selectedCuration = null;
           state.selectedAbv = "all";
           renderCurationList();
-          pushBeginnerList();
+          pushBeginnerList(originEl);
         });
       });
     }
@@ -1647,7 +1740,7 @@
           state.selectedProTitle = null;
           state.selectedAbv = "all";
           renderCurationList();
-          pushBeginnerList();
+          pushBeginnerList(btn);
         });
       });
     }
